@@ -6,6 +6,6 @@
 # fresh install gets. pywin32 keeps its marker, and the audit runs on Windows
 # so the marker matches. Compiled for the oldest Python the package supports:
 #   uv pip compile runtime.in --universal --generate-hashes --python-version 3.10 -o runtime.txt
-cryptography==50.0.2
+cryptography==51.0.0
 pyopenvba==6.6.0
 pywin32==312; sys_platform == "win32"
