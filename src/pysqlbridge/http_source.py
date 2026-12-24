@@ -265,12 +265,19 @@ def extract(payload: object, path: str | None, url: str) -> object:
         here = ".".join(walked[:-1]) or "the response"
 
         if isinstance(current, list):
-            if not part.lstrip("-").isdecimal():
+            digits = part[1:] if part.startswith("-") else part
+            if not (digits.isascii() and digits.isdigit()):
                 raise SourceError(
                     f"{url}: '{here}' is a list, so '{part}' has to be a "
                     f"number, not a name"
                 )
-            index = int(part)
+            try:
+                index = int(part)
+            except ValueError:
+                raise SourceError(
+                    f"{url}: '{here}' is a list, so '{part}' has to be a "
+                    f"number, not a name"
+                ) from None
             if not -len(current) <= index < len(current):
                 raise SourceError(
                     f"{url}: '{here}' has {len(current)} elements, so there is "
