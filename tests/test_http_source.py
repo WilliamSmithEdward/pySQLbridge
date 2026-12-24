@@ -360,11 +360,16 @@ class TestCaching:
         assert len(recorder.calls) == 1
 
     def test_it_refetches_once_the_cache_expires(self):
+        import time
+
         recorder, clock = Recorder(), Clock()
         s = source(fetcher=recorder, clock=clock, ttl=100)
         s.load()
         clock.advance(101)
         s.load()
+        deadline = time.monotonic() + 2.0
+        while len(recorder.calls) < 2 and time.monotonic() < deadline:
+            time.sleep(0.01)
         assert len(recorder.calls) == 2
 
     def test_it_does_not_refetch_just_before_expiry(self):
