@@ -134,7 +134,7 @@ pysqlbridge --config examples/tables.json
 | `--demo` | answer every SELECT with a fixed sample table, ignoring the SQL |
 | `--hash-password` | ask for a password and print the `"password_hash"` for a configuration file |
 
-Python 3.10 or newer. `cryptography` comes with it, for the self-signed
+Python 3.11 or newer. `cryptography` comes with it, for the self-signed
 certificate the login tunnel needs; `pyopenvba` comes with it, for reading
 Access databases, and is pure Python with no dependencies of its own;
 `pywin32` comes with it on Windows, for Windows Authentication. Only the last
@@ -1454,7 +1454,7 @@ says what each one checks and how a release is made.
 `scripts\run_dev.bat` is the same thing for cmd or a double-click, which
 avoids PowerShell's execution policy refusing an unsigned script.
 
-Python 3.10 or newer. The suite needs neither SQL Server nor Excel. The
+Python 3.11 or newer. The suite needs neither SQL Server nor Excel. The
 authentication and query tests need Windows, because they run a real SSPI
 client against a real SSPI acceptor rather than a mock.
 
