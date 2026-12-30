@@ -4,8 +4,8 @@
 # only, as in pyproject.toml. The package itself installs afterwards with
 # --no-deps --no-build-isolation, so setuptools, its build backend, comes from
 # this lock too. Compiled for the oldest Python the test matrix runs, so one
-# lock serves 3.10 to 3.14 on both runners:
-#   uv pip compile test.in --universal --generate-hashes --python-version 3.10 -o test.txt
+# lock serves 3.11 to 3.14 on both runners:
+#   uv pip compile test.in --universal --generate-hashes --python-version 3.11 -o test.txt
 # Dependabot proposes each new release.
 pytest==9.2.0
 cryptography==51.0.1
